@@ -1,3 +1,8 @@
+
+/* ==============================
+   GLOBAL VARIABLES AND RESET
+============================== */
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -9,45 +14,37 @@
   --accent-border: rgba(170, 59, 255, 0.5);
   --social-bg: rgba(244, 243, 236, 0.5);
   --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px,
+    rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.45;
   letter-spacing: 0.18px;
-  color-scheme: light dark;
+
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+html {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -55,147 +52,190 @@ body {
   min-width: 0;
   margin: 0;
   background-color: peachpuff;
+  font-family: var(--sans);
 }
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+/* ==============================
+   HEADINGS AND TEXT
+============================== */
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 32px 0;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -1.68px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.24px;
+}
+
+h3 {
+  line-height: 1.35;
+}
+
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+a {
+  overflow-wrap: anywhere;
+}
+
+code,
+.counter {
+  display: inline-flex;
+  border-radius: 4px;
+  font-family: var(--mono);
+  color: var(--text-h);
+}
+
+code {
+  padding: 4px 8px;
+  background: var(--code-bg);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.bold-underline {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* ==============================
+   NAVBAR
+============================== */
 
 .navbar {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: white;
-  padding: 12px 16px;
+  flex-wrap: wrap;
   width: fit-content;
   max-width: calc(100% - 24px);
   margin: 10px auto;
+  padding: 12px 16px;
+  background-color: white;
   border-radius: 8px;
-  box-sizing: border-box;
 }
 
 .nav-links {
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 30px;
+  gap: 12px 30px;
+  max-width: 100%;
 }
 
 .nav-links button {
-  text-decoration: none;
-  color: white;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  padding: 6px 4px;
+  border: none;
+  background: transparent;
+  color: #333;
   font-size: 16px;
   font-weight: 500;
+  cursor: pointer;
   transition: color 0.2s ease;
 }
 
 .nav-links button:hover {
   color: #2563eb;
 }
+
 .nav-links button.active {
   color: lightcoral;
   font-weight: bold;
 }
 
-html {
-  width: 100%;
-  margin: 0;
-}
-
-
-#root {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-  box-sizing: border-box;
-  border-inline: 1px solid var(--border);
-}
-
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: black;
-
-}
+/* ==============================
+   MAIN CONTENT CONTAINERS
+============================== */
 
 .container {
   position: relative;
-   max-width: 600px;
-  margin: 20px auto; /* Centers the whole text block evenly on the screen */
+  width: calc(100% - 32px);
+  max-width: 600px;
+  min-width: 0;
+  margin: 20px auto;
   padding: 20px;
-
-  background-color: white; /* Light pink background */
-  border-radius: 8px; /* Rounded corners */
+  background-color: white;
+  border-radius: 8px;
 }
-
-.bold-underline {
-    font-weight: bold;
-    text-decoration: underline;
-  }
 
 .Project_container {
   position: relative;
-  margin: 20px auto; /* Centers the whole text block evenly on the screen */
+  width: calc(100% - 32px);
+  max-width: 1000px;
+  min-width: 0;
+  margin: 20px auto;
   padding: 20px;
+  background-color: lightblue;
+  border-radius: 8px;
+}
 
-  background-color: lightblue; /* Light pink background */
-
+.textContainer {
+  width: calc(100% - 32px);
+  max-width: 1000px;
+  min-width: 0;
+  margin: 20px auto;
+  padding: 20px;
 }
 
 .intro-text {
-  font-size: 15px;
+  width: 100%;
   color: black;
+  font-size: 15px;
   line-height: 1.6;
   text-align: left;
-  width: 100%;
+  overflow-wrap: anywhere;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
-
+/* ==============================
+   PROJECT CARDS
+============================== */
 
 .card-container {
   display: flex;
@@ -204,19 +244,20 @@ code {
   gap: 25px;
   width: 100%;
   max-width: 850px;
+  min-width: 0;
   margin: 0 auto;
   padding: 20px;
-  box-sizing: border-box;
 }
 
 .card {
   width: 100%;
   max-width: 650px;
+  min-width: 0;
   padding: 20px;
   background-color: white;
-  border: 1px solid var(--border, #dddddd);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  box-sizing: border-box;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
 .avatar {
@@ -224,8 +265,8 @@ code {
   width: 100%;
   max-width: 400px;
   height: 220px;
-  object-fit: contain;
   margin: 0 auto;
+  object-fit: contain;
   cursor: zoom-in;
   transition: height 0.3s ease, max-width 0.3s ease;
 }
@@ -236,8 +277,17 @@ code {
   cursor: zoom-out;
 }
 
+.project-details {
+  width: 100%;
+  min-width: 0;
+  margin-top: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
 .details-button {
   display: block;
+  max-width: 100%;
   margin-top: 15px;
   padding: 9px 14px;
   border: none;
@@ -251,19 +301,16 @@ code {
   background-color: #1d4ed8;
 }
 
-.project-details {
-  line-height: 1.7;
-  margin-top: 12px;
-}
-
 .github-link {
   display: inline-block;
+  max-width: 100%;
   margin-top: 15px;
   padding: 10px 16px;
   background-color: #24292f;
   color: white;
   text-decoration: none;
   border-radius: 6px;
+  overflow-wrap: anywhere;
 }
 
 .github-link:hover {
@@ -271,53 +318,131 @@ code {
 }
 
 .education h2 {
-  color: purple;
   margin-top: 5px;
+  color: purple;
 }
 
-.bold-underline {
-  font-weight: bold;
-  text-decoration: underline;
+/* ==============================
+   TECHNOLOGY STACK
+============================== */
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 15px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
 }
 
-input {
+.tech-container {
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  overflow-wrap: anywhere;
+}
+
+.tech-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(128, 0, 128, 0.2);
+  border-color: purple;
+}
+
+.tech-container h2 {
+  margin-top: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.tech-container ul {
+  margin-bottom: 0;
+  padding-left: 20px;
+  text-align: left;
+}
+
+.tech-container li {
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* ==============================
+   FORMS AND CONTACT
+============================== */
+
+form {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
   background-color: white;
   color: black;
-  border: 1px solid #ccc;
-  padding: 10px;
-  border-radius: 5px;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
 }
 
 #message {
-  background-color: white;
-  color: black;
   width: 100%;
   max-width: 400px;
+  min-width: 0;
   height: 150px;
-  box-sizing: border-box;
+  background-color: white;
+  color: black;
 }
 
 button {
-  background-color: blue;
-  color: white;
+  max-width: 100%;
+  min-width: 0;
   border-radius: 5px;
-  width: 100px;
-  height: 40px;
+  cursor: pointer;
 }
 
+/* ==============================
+   FOOTER
+============================== */
+
 .footer {
+  width: 100%;
+  max-width: 100%;
+  margin-top: auto;
+  padding: 30px 20px;
   background-color: #222831;
   color: white;
-  padding: 30px 20px;
-  margin-top: 50px;
   text-align: center;
-  width: 100%;
-  box-sizing: border-box;
+  overflow-wrap: anywhere;
 }
 
 .footer h2 {
-  color: lightpink;
   margin-bottom: 20px;
+  color: lightpink;
 }
 
 .footer p {
@@ -336,97 +461,189 @@ button {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 25px;
+  gap: 12px 25px;
   margin-top: 20px;
 }
 
 .footer .copyright {
   margin-top: 25px;
+  color: #ccc;
   font-size: 14px;
-  color: #cccccc;
 }
 
-.tech-container {
-  display: flex;
-  flex-direction: column;
-  background-color: white;
-  width: 200px;
-  max-width: 100%;
-  margin: 0;
-  padding: 20px;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease,
-              box-shadow 0.3s ease,
-              border-color 0.3s ease;
-}
+/* ==============================
+   RESPONSIVE TABLET
+============================== */
 
-.tech-container:hover {
-  transform: translateY(-8px) scale(1.03);
-  box-shadow: 0 10px 22px rgba(128, 0, 128, 0.2);
-  border-color: purple;
-}
+@media (max-width: 1024px) {
+  :root {
+    font-size: 16px;
+  }
 
-.tech-stack {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: stretch;
-  gap: 15px;
-  width: 100%;
-  padding: 10px;
-}
+  h1 {
+    font-size: 36px;
+    margin: 20px 0;
+  }
 
-
-
-
-.tech-container h2 {
-  font-size: 18px;
-  color: #333333;
-  margin-top: 0;
-}
-
-.tech-container ul {
-  padding-left: 20px;
-  margin-bottom: 0;
-}
-
-.tech-container li {
-  margin-bottom: 8px;
-}
-
-@media (max-width: 480px) {
-  .tech-container {
-    width: calc(50% - 8px);
-    padding: 12px;
+  h2 {
+    font-size: 20px;
   }
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+/* ==============================
+   RESPONSIVE PHONE
+============================== */
 
 @media (max-width: 600px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   h1 {
-    font-size: 30px;
-    line-height: 1.25;
+    margin: 16px 0;
+    font-size: clamp(26px, 7vw, 32px);
+    line-height: 1.2;
     letter-spacing: -0.5px;
-    margin: 20px 10px;
+  }
+
+  h2 {
+    font-size: 21px;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .navbar {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+    padding: 12px;
+  }
+
+  .nav-links {
+    gap: 8px 14px;
+    width: 100%;
+  }
+
+  .nav-links button {
+    padding: 6px 4px;
+    font-size: 14px;
   }
 
   .container,
-  .textContainer,
-  .Project_container {
+  .Project_container,
+  .textContainer {
     width: calc(100% - 24px);
     max-width: 100%;
+    min-width: 0;
     margin: 12px auto;
     padding: 16px;
   }
 
+  .card-container {
+    padding: 12px;
+    gap: 18px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .avatar {
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+  }
+
+  .avatar.expanded {
+    height: auto;
+    max-height: 400px;
+  }
+
+  .tech-stack {
+    gap: 10px;
+    padding: 8px;
+  }
+
+  .tech-container {
+    width: calc(50% - 5px);
+    max-width: calc(50% - 5px);
+    padding: 12px;
+  }
+
+  .tech-container h2 {
+    font-size: 16px;
+  }
+
   .intro-text {
     font-size: 15px;
-    overflow-wrap: break-word;
+    line-height: 1.65;
+  }
+
+  form {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  input,
+  textarea,
+  select,
+  #message {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  #message {
+    height: 140px;
+  }
+
+  .footer {
+    padding: 24px 16px;
+  }
+
+  .footer-links {
+    gap: 12px 16px;
+  }
+}
+
+/* ==============================
+   OPTIONAL DARK MODE
+============================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
+      rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
   }
 }
