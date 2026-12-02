@@ -7,6 +7,7 @@ import attendImg from './assets/face_attend.png';
 import libraryImg from './assets/library.png';
 import datingImg from './assets/dating.png';
 import energyImg from './assets/energy.png';
+import profileImg from './assets/myPhoto.jpg';
 
 // Footer
 function Footer() {
@@ -81,8 +82,8 @@ function Home() {
   return (
     <>
       <header className="home-header">
-        <h1>Hi, I'm Aman Pal</h1>
-        <h1 className="welcome-heading">
+        <h1 style={{color:'violet'}}>Hi, I'm Aman Pal</h1>
+        <h1 className="welcome-heading" style={{color:'violet'}}>
           Welcome to my Profile
         </h1>
       </header>
@@ -447,6 +448,14 @@ export default function App() {
           </button>
         </div>
       </nav>
+
+      <div className="profile-section" >
+  <img
+    src={profileImg}
+    alt="Aman Pal"
+    className="profile-photo"
+  />
+   </div>
 
       <main className="page-content">
         {activeTab === 'Home' && <Home />}
