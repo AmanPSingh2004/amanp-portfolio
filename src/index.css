@@ -376,3 +376,9 @@ button {
   align-items: stretch;
   gap: 15px;
 }
+
+@media (max-width: 360px) {
+  .tech-container {
+    width: 100%;
+  }
+}
