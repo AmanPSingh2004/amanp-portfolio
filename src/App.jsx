@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 
 import './App.css';
@@ -9,18 +8,21 @@ import libraryImg from './assets/library.png';
 import datingImg from './assets/dating.png';
 import energyImg from './assets/energy.png';
 
-
+// Footer
 function Footer() {
   return (
     <footer className="footer">
       <h2>Contact</h2>
 
       <p>
-        Phone: <a href="tel:+917249988113">+91 7249988113</a>
+        Phone:{' '}
+        <a href="tel:+917249988113">
+          +91 7249988113
+        </a>
       </p>
 
       <p>
-        Email:{" "}
+        Email:{' '}
         <a href="mailto:amanpal6048@gmail.com">
           amanpal6048@gmail.com
         </a>
@@ -53,120 +55,192 @@ function Footer() {
 
 // Home page
 function Home() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+  });
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    // This form currently validates and collects input only.
+    // Connect a backend or form service to send real messages.
+    alert('Your form is ready to be connected to a message service.');
+  }
+
   return (
     <>
-      <header>
+      <header className="home-header">
         <h1>Hi, I'm Aman Pal</h1>
-        <h1 style={{ color: 'purple', fontSize: '40px' }}>
+        <h1 className="welcome-heading">
           Welcome to my Profile
         </h1>
       </header>
 
-      <div className="container">
-        <p className="intro-text" style={{ fontSize: '20px', color: 'violet' }}>
-          I'm a 2026 B.Tech Computer Engineering graduate interested
-          in backend development, Python, and AI/ML. I enjoy learning
-          new technologies and building projects that solve practical
-          problems. I am open to opportunities where I can contribute
-          my skills and grow as a developer.
+      <section className="container">
+        <p className="intro-text home-intro">
+          I'm a 2026 B.Tech Computer Engineering graduate
+          interested in backend development, Python, and AI/ML.
+          I enjoy learning new technologies and building projects
+          that solve practical problems. I am open to opportunities
+          where I can contribute my skills and grow as a developer.
         </p>
-      </div>
-      <h2>My Tech Stack</h2>
+      </section>
 
-<div className="tech-stack">
-  <div className="tech-container">
-    <h2>Programming Languages</h2>
-    <ul style={{ color: 'violet' }}>
-      <li>C++ and C</li>
-      <li>Java</li>
-      <li>Python</li>
-    </ul>
-  </div>
+      {/* Technology stack */}
+      <section className="skills-section">
+        <h2>My Tech Stack</h2>
 
-  <div className="tech-container">
-    <h2>Frontend</h2>
-    <ul style={{ color: 'violet' }}>
-      <li>HTML</li>
-      <li>CSS</li>
-      <li>JavaScript</li>
-      <li>React</li>
-    </ul>
-  </div>
+        <div className="tech-stack">
+          <div className="tech-container">
+            <h2>Programming Languages</h2>
+            <ul>
+              <li>C</li>
+              <li>C++</li>
+              <li>Java</li>
+              <li>Python</li>
+            </ul>
+          </div>
 
-  <div className="tech-container">
-    <h2>Backend</h2>
-    <ul style={{ color: 'violet' }}>
-      <li>Node.js</li>
-      <li>Express</li>
-      <li>FastAPI</li>
-    </ul>
-  </div>
+          <div className="tech-container">
+            <h2>Frontend</h2>
+            <ul>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>React</li>
+            </ul>
+          </div>
 
-  <div className="tech-container">
-    <h2>Database</h2>
-    <ul style={{ color: 'violet' }}>
-      <li>MySQL</li>
-      <li>MongoDB</li>
-      <li>PostgreSQL</li>
-    </ul>
-  </div>
+          <div className="tech-container">
+            <h2>Backend</h2>
+            <ul>
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>FastAPI</li>
+            </ul>
+          </div>
 
-  <div className="tech-container">
-    <h2>Cloud</h2>
-    <ul style={{ color: 'violet' }}>
-      <li>Supabase</li>
-    </ul>
-  </div>
-</div>
+          <div className="tech-container">
+            <h2>Database</h2>
+            <ul>
+              <li>MySQL</li>
+              <li>MongoDB</li>
+              <li>PostgreSQL</li>
+            </ul>
+          </div>
 
-      <div className="container" style={{ marginTop: '20px', padding: '20px', borderRadius: '8px', width:'4000px' }}>
-        <h2 style={{color: 'violet'}}>My Education</h2>
-        <br/>
-        <p className="intro-text">
-          <span className="bold-underline">
-            Bachelor of Technology in Computer Engineering
-          </span>
-          : IITRAM, Ahmedabad, Gujarat (2022–2026)
-        </p>
-        <br/>
-        <p className="intro-text">
-          <span className="bold-underline">
-            Senior Secondary Education
-          </span>
-          : Sanfort World School, Moradabad, Uttar Pradesh
-          (2020–2021)
-        </p>
-        <br/>
-        <p className="intro-text">
-          <span className="bold-underline">
-            Secondary Education
-          </span>
-          : Springfields College, Moradabad, Uttar Pradesh
-          (2018–2019)
-        </p>
-        <br/>
-      </div>
-     
-    <div className= "textContainer" style={{marginTop: '20px',  padding: '20px', borderRadius: '8px'}}>
-      <div className="container">
-         <h2 style={{color: 'purple'}}> Want to text me</h2>
+          <div className="tech-container">
+            <h2>Cloud</h2>
+            <ul>
+              <li>Supabase</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-        <form onSubmit={(e) => e.preventDefault()} method="post" style={{backgroundColor: 'lightblue', padding: '20px', borderRadius: '8px'}}>
-          <label for="name">Name: </label>
-          <input type="text" id="name" name="name"/><br/><br/>
-          <label for="email">Email id: </label>
-          <input type="text" id="mail" name="message"/><br/><br/>
-          <label for="message">Text me: </label> <br/>
+      {/* Education */}
+      <section className="container education">
+        <h2>My Education</h2>
 
-          <textarea id="message" name="message" ></textarea><br/><br/>
-          <button type="submit">Submit</button>
-        </form>
-      </div>
-      </div>
+        <div className="education-item">
+          <p>
+            <strong>
+              Bachelor of Technology in Computer Engineering
+            </strong>
+          </p>
+          <p>IITRAM, Ahmedabad, Gujarat (2022–2026)</p>
+        </div>
+
+        <div className="education-item">
+          <p>
+            <strong>Senior Secondary Education</strong>
+          </p>
+          <p>
+            Sanfort World School, Moradabad, Uttar Pradesh
+            (2020–2021)
+          </p>
+        </div>
+
+        <div className="education-item">
+          <p>
+            <strong>Secondary Education</strong>
+          </p>
+          <p>
+            Springfields College, Moradabad, Uttar Pradesh
+            (2018–2019)
+          </p>
+        </div>
+      </section>
+
+      {/* Contact form */}
+      <section className="textContainer">
+        <div className="contact-card">
+          <h2>Want to text me?</h2>
+
+          <form onSubmit={handleSubmit} className="contact-form">
+            <div className="form-field">
+              <label htmlFor="contact-name">Name</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Enter your name"
+                autoComplete="name"
+                required
+              />
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="contact-email">Email ID</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="Enter your email"
+                autoComplete="email"
+                required
+              />
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Write your message"
+                rows={5}
+                required
+              />
+            </div>
+
+            <button type="submit" className="submit-button">
+              Submit
+            </button>
+          </form>
+        </div>
+      </section>
     </>
   );
 }
 
+// Face attendance project description
 function FaceDescription() {
   return (
     <div className="project-details">
@@ -174,16 +248,18 @@ function FaceDescription() {
         Developed a face recognition-based attendance system
         using Python and FastAPI.
       </p>
+
       <ul>
-        <li>HTML/CSS with javascript for Userinterface</li>
-        <li>Raw faces and Face embeddings for comparing faces</li>
-        <li>Modern libraries and deep learning models are used.</li>
+        <li>HTML and CSS with JavaScript for the user interface</li>
+        <li>Face images and embeddings for comparing faces</li>
+        <li>Deep-learning models for face recognition</li>
+        <li>FastAPI backend endpoints</li>
       </ul>
     </div>
   );
 }
 
-
+// Dating app project description
 function DatingApp() {
   return (
     <div className="project-details">
@@ -197,11 +273,10 @@ function DatingApp() {
           <strong>Discover:</strong> Browse one profile at a time.
         </li>
         <li>
-          <strong>Swipe:</strong> Like or pass on profiles using
-          buttons or drag gestures.
+          <strong>Swipe:</strong> Like or pass on profiles.
         </li>
         <li>
-          <strong>Profile History:</strong> Previously swiped
+          <strong>Profile history:</strong> Previously swiped
           profiles are excluded from the feed.
         </li>
         <li>
@@ -209,7 +284,7 @@ function DatingApp() {
           mock profile data.
         </li>
         <li>
-          <strong>Tech Stack:</strong> React, Vite, JavaScript,
+          <strong>Technologies:</strong> React, Vite, JavaScript,
           Node.js, Express, REST APIs, and JSON file storage.
         </li>
       </ul>
@@ -217,57 +292,66 @@ function DatingApp() {
   );
 }
 
+// Energy forecasting project description
 function Energy() {
   return (
     <div className="project-details">
       <p>
-        Predicted energy consumption using time series analysis and machine learning techniques.
+        Developed a time-series model to analyze and forecast
+        electrical energy consumption.
       </p>
 
       <ul>
         <li>
-          Applied Seasonal Autoregressive Integrated Moving Average (SARIMA) to model seasonal variations, trends, and temporal patterns in historical energy consumption.
+          Applied SARIMA to model seasonal variations and trends.
         </li>
         <li>
-           Analyzed historical consumption data to identify trends, seasonal patterns, and changes in energy usage.
+          Cleaned and preprocessed historical energy consumption data.
         </li>
         <li>
-          Created time-series visualizations to explore historical consumption patterns and support forecasting analysis.
+          Used exploratory analysis and visualizations to study
+          consumption patterns.
         </li>
       </ul>
     </div>
   );
 }
 
-
+// Reusable project card
 function ProjectCard({ title, image, alt, github, children }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
 
   return (
-    <div className="card">
+    <article className="card">
       <h2>{title}</h2>
 
       <img
         src={image}
         alt={alt}
         className={`avatar ${isExpanded ? 'expanded' : ''}`}
-        onClick={() => setIsExpanded(prev => !prev)}
+        onClick={() => setIsExpanded((previous) => !previous)}
         title="Click to zoom in or out"
+        role="button"
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            setIsExpanded((previous) => !previous);
+          }
+        }}
       />
 
       <button
+        type="button"
         className="details-button"
-        onClick={() => setShowDetails(prev => !prev)}
+        onClick={() => setShowDetails((previous) => !previous)}
+        aria-expanded={showDetails}
       >
         {showDetails ? 'Hide Details' : 'Project Details'}
       </button>
 
-      {showDetails && (
-        <div>
-          {children}
-        </div>
-      )}
+      {showDetails && children}
 
       <a
         href={github}
@@ -277,13 +361,14 @@ function ProjectCard({ title, image, alt, github, children }) {
       >
         View on GitHub ↗
       </a>
-    </div>
+    </article>
   );
 }
 
+// Projects page
 function About() {
   return (
-    <section>
+    <section className="projects-section">
       <h1>My Academic Projects</h1>
 
       <div className="card-container">
@@ -299,24 +384,24 @@ function About() {
         <ProjectCard
           title="Library System"
           image={libraryImg}
-          alt="Library system"
+          alt="Library management system"
           github="https://github.com/AmanPSingh2004/Library_system"
         >
-          <p className="project-details">
-            A simple library management application. 
-            <li>
-              <ul>Books available, book issue, user details</ul>
-              <ul>HTML/CSS and javascript for user interface</ul>
-              <ul> Nodejs for backend</ul>
-              <ul> Mongodb for storage</ul>
-            </li>
-          </p>
+          <div className="project-details">
+            <p>A library management application.</p>
+            <ul>
+              <li>Displays available books and user details</li>
+              <li>Supports book issue functionality</li>
+              <li>HTML, CSS, and JavaScript user interface</li>
+              <li>Node.js backend and MongoDB storage</li>
+            </ul>
+          </div>
         </ProjectCard>
 
         <ProjectCard
           title="Dating App"
           image={datingImg}
-          alt="Dating app"
+          alt="Dating app project interface"
           github="https://github.com/AmanPSingh2004/COY_DatingApp_functionality"
         >
           <DatingApp />
@@ -325,33 +410,37 @@ function About() {
         <ProjectCard
           title="Energy Consumption Prediction"
           image={energyImg}
-          alt="Energy comsumption"
+          alt="Energy consumption forecasting project"
           github="https://github.com/AmanPSingh2004/Energy_Consumption_Timeseries"
         >
           <Energy />
         </ProjectCard>
-
       </div>
     </section>
   );
 }
 
+// Main application
 export default function App() {
   const [activeTab, setActiveTab] = useState('Home');
 
   return (
     <>
-      <nav className="navbar">
+      <nav className="navbar" aria-label="Main navigation">
         <div className="nav-links">
           <button
+            type="button"
             className={activeTab === 'Home' ? 'active' : ''}
+            aria-current={activeTab === 'Home' ? 'page' : undefined}
             onClick={() => setActiveTab('Home')}
           >
             Home
           </button>
 
           <button
+            type="button"
             className={activeTab === 'About' ? 'active' : ''}
+            aria-current={activeTab === 'About' ? 'page' : undefined}
             onClick={() => setActiveTab('About')}
           >
             My Projects
@@ -359,12 +448,12 @@ export default function App() {
         </div>
       </nav>
 
-      <main>
+      <main className="page-content">
         {activeTab === 'Home' && <Home />}
         {activeTab === 'About' && <About />}
       </main>
-      <Footer />
 
+      <Footer />
     </>
   );
 }
