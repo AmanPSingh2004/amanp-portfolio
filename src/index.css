@@ -335,6 +335,7 @@ code {
   width: 100%;
   min-width: 0;
   padding: 10px;
+   background-color: violet;
 }
 
 .tech-container {
