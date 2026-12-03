@@ -39,7 +39,7 @@ function Footer() {
         </a>
 
         <a
-          href="https://www.linkedin.com/"
+          href="https://www.linkedin.com/in/aman-s-6560412a6//"
           target="_blank"
           rel="noopener noreferrer"
         >
