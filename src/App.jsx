@@ -91,7 +91,7 @@ function Home() {
       <section className="container">
         <p className="intro-text home-intro">
           I'm a 2026 B.Tech Computer Engineering graduate
-          interested in <span style={{textDecoration: 'underline', color: 'violet'}}>frontend development (in HTML/CSS, Javascript, Reactjs)</span>,<span style={{textDecoration: 'underline', color: 'violet'}}> backend development (in Node.js)</span>, <span style={{textDecoration: 'underline', color: 'violet'}}> Python development (in Flask, fastAPI)</span>, and AI/ML.
+          interested in <span style={{textDecoration: 'underline', color: '#4B0082', fontWeight: 'bold', fontSize: 10}}>Frontend development (in HTML/CSS, Javascript, Reactjs)</span>,  <span style={{textDecoration: 'underline', color: '#4B0082', fontWeight: 'bold', fontSize: 10}}> backend development (in Node.js)</span>,  <span style={{textDecoration: 'underline', color: '#4B0082', fontWeight: 'bold', fontSize: 10}}> Python development (in Flask, fastAPI)</span>,  and <span style={{textDecoration: 'underline', color: '#4B0082' , fontWeight: 'bold', fontSize: 10}}>AI/ML </span>.
           I enjoy learning new technologies and building projects
           that solve practical problems. I am open to opportunities
           where I can contribute my skills and grow as a developer.
