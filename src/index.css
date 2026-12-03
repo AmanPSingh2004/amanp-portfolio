@@ -332,10 +332,10 @@ code {
   justify-content: center;
   align-items: stretch;
   gap: 15px;
-  width: 100%;
+  width: 90%;
   min-width: 0;
   padding: 10px;
-   background-color: violet;
+   background-color: lightblue;
 }
 
 .tech-container {
