@@ -162,7 +162,8 @@ function Home() {
           </p>
           <p>IITRAM, Ahmedabad, Gujarat (2022–2026)</p>
         </div>
-
+        <br/>
+        <br/>
         <div className="education-item">
           <p>
             <strong>Senior Secondary Education</strong>
@@ -172,7 +173,8 @@ function Home() {
             (2020–2021)
           </p>
         </div>
-
+        <br/>
+        <br/>
         <div className="education-item">
           <p>
             <strong>Secondary Education</strong>
