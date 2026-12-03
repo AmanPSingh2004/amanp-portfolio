@@ -9,6 +9,9 @@ import datingImg from './assets/dating.png';
 import energyImg from './assets/energy.png';
 import profileImg from './assets/myPhoto.jpg';
 
+import emailjs from '@emailjs/browser';
+
+
 // Footer
 function Footer() {
   return (
@@ -39,7 +42,7 @@ function Footer() {
         </a>
 
         <a
-          href="https://www.linkedin.com/in/aman-s-6560412a6//"
+          href="https://www.linkedin.com/"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -56,6 +59,9 @@ function Footer() {
 
 // Home page
 function Home() {
+
+  const [isSending, setIsSending] = useState(false);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -71,13 +77,39 @@ function Home() {
     }));
   }
 
-  function handleSubmit(event) {
-    event.preventDefault();
+  
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setIsSending(true);
 
-    // This form currently validates and collects input only.
-    // Connect a backend or form service to send real messages.
-    alert('Your form is ready to be connected to a message service.');
+  try {
+    await emailjs.send(
+      import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      {
+        name: formData.name,
+        email: formData.email,
+        message: formData.message,
+      },
+      {
+        publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+      }
+    );
+
+    alert('Message sent successfully! Thank you for contacting me.');
+
+    setFormData({
+      name: '',
+      email: '',
+      message: '',
+    });
+  } catch (error) {
+    console.error('Email sending failed:', error);
+    alert('Sorry, your message could not be sent. Please try again.');
+  } finally {
+    setIsSending(false);
   }
+};
 
   return (
     <>
@@ -91,7 +123,7 @@ function Home() {
       <section className="container">
         <p className="intro-text home-intro">
           I'm a 2026 B.Tech Computer Engineering graduate
-          interested in <span style={{ color: '#4B0082', fontWeight: 'bold', fontSize: 25}}>Frontend development (in HTML/CSS, Javascript, Reactjs)</span>,  <span style={{color: '#4B0082', fontWeight: 'bold', fontSize: 25}}> backend development (in Node.js)</span>,  <span style={{color: '#4B0082', fontWeight: 'bold', fontSize: 25}}> Python development (in Flask, fastAPI)</span>,  and <span style={{ color: '#4B0082' , fontWeight: 'bold', fontSize: 25}}>AI/ML </span>.
+          interested in backend development, Python, and AI/ML.
           I enjoy learning new technologies and building projects
           that solve practical problems. I am open to opportunities
           where I can contribute my skills and grow as a developer.
@@ -162,8 +194,7 @@ function Home() {
           </p>
           <p>IITRAM, Ahmedabad, Gujarat (2022–2026)</p>
         </div>
-        <br/>
-        <br/>
+
         <div className="education-item">
           <p>
             <strong>Senior Secondary Education</strong>
@@ -173,8 +204,7 @@ function Home() {
             (2020–2021)
           </p>
         </div>
-        <br/>
-        <br/>
+
         <div className="education-item">
           <p>
             <strong>Secondary Education</strong>
@@ -233,9 +263,15 @@ function Home() {
               />
             </div>
 
-            <button type="submit" className="submit-button">
-              Submit
+            
+            <button
+              type="submit"
+              className="submit-button"
+              disabled={isSending}
+            >
+              {isSending ? 'Sending...' : 'Submit'}
             </button>
+
           </form>
         </div>
       </section>
@@ -450,7 +486,7 @@ export default function App() {
           </button>
         </div>
       </nav>
-
+      
       <div className="profile-section" >
   <img
     src={profileImg}
@@ -458,7 +494,8 @@ export default function App() {
     className="profile-photo"
   />
    </div>
-
+  
+ 
       <main className="page-content">
         {activeTab === 'Home' && <Home />}
         {activeTab === 'About' && <About />}
