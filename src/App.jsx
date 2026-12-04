@@ -123,7 +123,7 @@ const handleSubmit = async (e) => {
       <section className="container">
         <p className="intro-text home-intro">
           I'm a 2026 B.Tech Computer Engineering graduate
-          interested in backend development, Python, and AI/ML.
+          interested in <span style={{color:'Purple}, fontSize: 25, font: 'Bold'}}>Frontend development </span>, <span style={{color:'Purple}, fontSize: 25, font: 'Bold'}}>backend development</span>,<span style={{color:'Purple}, fontSize: 25, font: 'Bold'}}> Database Management </span>, <span style={{color:'Purple}, fontSize: 25, font: 'Bold'}}> Python </span>, and <span style={{color:'Purple}, fontSize: 25, font: 'Bold'}}> AI/ML </span>.
           I enjoy learning new technologies and building projects
           that solve practical problems. I am open to opportunities
           where I can contribute my skills and grow as a developer.
